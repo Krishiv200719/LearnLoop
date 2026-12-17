@@ -1,0 +1,51 @@
+# LearnLoop CI/CD pipeline.
+# Release gate: a failing progression test, a failing BDD scenario, or coverage
+# below target stops the pipeline. Nothing after a failed job runs, so nothing is released.
+name: learnloop-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  progression-tests:           # GATE 1: the risky logic. Runs first, fails fast (< 1 s).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install coverage
+      - name: Unit + state-transition + boundary tests (TC-01..TC-50)
+        working-directory: prototype
+        run: |
+          coverage run --branch -m unittest test_learnloop -v
+          coverage report -m --include=learnloop_core.py --fail-under=100
+
+  bdd-acceptance:              # GATE 2: teacher and parent explanation scenarios
+    needs: progression-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install behave
+      - working-directory: prototype
+        run: behave features
+
+  deploy-staging:
+    needs: bdd-acceptance
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: echo "Deploy to staging, then run end-to-end smoke tests"
+
+  release-production:          # reachable only if every gate above is green
+    needs: deploy-staging
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production    # protected: needs Product Owner approval
+    steps:
+      - run: echo "Release to 200 schools"

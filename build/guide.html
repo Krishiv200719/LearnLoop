@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LearnLoop: Your Project, Explained Simply</title>
+<style>
+  @page { size: A4; margin: 16mm 17mm 18mm 17mm;
+    @bottom-left { content: "LearnLoop · Case Study 40 · Study guide"; font: 8pt "Avenir Next", Helvetica, sans-serif; color: #7A8594; }
+    @bottom-right { content: counter(page); font: 600 8.5pt "Avenir Next", Helvetica, sans-serif; color: #1B2430; } }
+  @page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+  :root { --ink: #1B2430; --muted: #5E6A78; --line: #D3DAE2; --soft: #F1F4F7; --navy: #1F3A5F; --blue: #2E5E8C;
+          --blue-soft: #E6EEF6; --green: #2F7A55; --green-soft: #E5F1EA; --amber: #C28A17; --amber-soft: #FBF0CC; --red: #B5473A; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-size: 9.9pt; line-height: 1.47; color: var(--ink); margin: 0; }
+  h1, h2, h3 { font-family: "Avenir Next Condensed", "Avenir Next", "Arial Narrow", sans-serif; }
+  h1 { font-size: 24pt; font-weight: 700; line-height: 1.05; margin: 0 0 3mm; }
+  h2 { font-size: 14pt; font-weight: 700; margin: 5mm 0 1.6mm; break-after: avoid; }
+  h3 { font-size: 11.3pt; font-weight: 700; margin: 3.5mm 0 1.2mm; break-after: avoid; }
+  p { margin: 0 0 2.1mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; } li { margin-bottom: .8mm; }
+  strong { font-weight: 600; }
+  code { font-family: Menlo, monospace; font-size: 8.4pt; background: #EAEFF4; padding: .3mm 1.2mm; border-radius: 1mm; }
+  .part { break-before: page; }
+  .part-head { border-bottom: 2.2pt solid var(--ink); padding-bottom: 2.4mm; margin-bottom: 4mm; break-after: avoid; }
+  .part-head .num { display: inline-block; background: var(--navy); color: white; font-weight: 700; font-size: 9pt;
+                    padding: .6mm 2.6mm; border-radius: 1mm; margin-bottom: 2mm; letter-spacing: .05em; }
+  .lead { font-size: 11pt; margin-bottom: 3mm; }
+  .box { border-radius: 2mm; padding: 2.4mm 3.6mm 1mm; margin: 2mm 0 3mm; break-inside: avoid; }
+  .box .tag { font-size: 7.5pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.2mm; }
+  .simple { background: var(--soft); border: .6pt solid var(--line); } .simple .tag { color: var(--muted); }
+  .daily { background: var(--amber-soft); border-left: 3pt solid var(--amber); } .daily .tag { color: #8A6A00; }
+  .yours { background: var(--blue-soft); border-left: 3pt solid var(--blue); } .yours .tag { color: var(--blue); }
+  .viva { border: 1pt solid var(--ink); } .viva .tag { color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; margin: 1.6mm 0 3.4mm; font-size: 8.9pt; break-inside: avoid; }
+  th { text-align: left; font-weight: 600; background: #E3E9EF; padding: 1.3mm 2mm; border-bottom: 1pt solid var(--ink); }
+  td { padding: 1.15mm 2mm; border-bottom: .5pt solid var(--line); vertical-align: top; }
+  td.n { text-align: right; white-space: nowrap; font-weight: 600; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .cover { height: 262mm; display: flex; flex-direction: column; justify-content: space-between; padding: 14mm 4mm 6mm; }
+  .cover .k { font-size: 9pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .cover h1 { font-size: 44pt; margin-top: 8mm; }
+  .cover .sub { font-size: 15pt; color: var(--muted); max-width: 150mm; }
+  .cover .band { background: var(--navy); color: white; border-radius: 2mm; padding: 6mm 7mm; }
+  .cover .band b { font-size: 26pt; display: block; line-height: 1.1; }
+  .bignums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0 4mm; }
+  .bignums div { border: .8pt solid var(--line); border-radius: 2mm; padding: 2.5mm 3mm; break-inside: avoid; }
+  .bignums b { display: block; font-family: "Avenir Next Condensed", sans-serif; font-size: 19pt; line-height: 1.05; }
+  .bignums span { font-size: 8.2pt; color: var(--muted); }
+  .ladder { display: flex; gap: 1.5mm; margin: 2mm 0 3mm; }
+  .ladder div { flex: 1; text-align: center; padding: 2mm 0; border-radius: 1.2mm; background: #E4EAF0; font-weight: 700; font-size: 9pt; }
+  .ladder div.e { background: var(--amber-soft); } .ladder div.h { background: var(--green-soft); }
+  img { max-width: 100%; }
+  figure { margin: 2mm 0 3mm; text-align: center; break-inside: avoid; }
+  figcaption { font-size: 8pt; color: var(--muted); }
+  .qa p:first-child { font-weight: 600; margin-bottom: 1mm; }
+  .qa { break-inside: avoid; border-bottom: .5pt solid var(--line); padding: 1.6mm 0 1mm; }
+  dl { margin: 0; columns: 2; column-gap: 8mm; } dd { break-before: avoid; } dt { font-weight: 600; margin-top: 1.6mm; } dd { margin: 0 0 0 5mm; }
+</style>
+</head>
+<body>
+
+<!-- ======================================================= COVER -->
+<section class="cover">
+  <div>
+    <div class="k">Software Engineering &amp; Project Management · Case Study 40</div>
+    <h1>Your project,<br>explained simply</h1>
+    <div class="sub">A plain-language guide to LearnLoop, the six deliverables, and the ideas behind them. Read it
+      before the viva.</div>
+  </div>
+  <div class="band"><b>LearnLoop</b>Adaptive Assessment Platform for 200 Schools</div>
+</section>
+
+<!-- ======================================================= HOW TO USE -->
+<section class="part">
+  <div class="part-head"><div class="num">START HERE</div><h1>How to use this guide</h1></div>
+  <p class="lead">The project report is written for your professor. This guide is written for you. It explains what
+    you built, why each part exists, and what the subject's ideas mean, in everyday language.</p>
+  <p>Each section uses the same four kinds of box:</p>
+  <div class="box simple"><div class="tag">In simple words</div><p>The idea with the jargon removed.</p></div>
+  <div class="box daily"><div class="tag">Everyday example</div><p>Something from ordinary life that works the same way.</p></div>
+  <div class="box yours"><div class="tag">In your project</div><p>Where the idea shows up in LearnLoop, with file and section names.</p></div>
+  <div class="box viva"><div class="tag">Viva check</div><p>A question you might be asked, with a short answer.</p></div>
+  <h2>Contents</h2>
+  <ol>
+    <li>The project in one page</li>
+    <li>The problem you are solving</li>
+    <li>How LearnLoop works</li>
+    <li>How it is built, and the folder file by file</li>
+    <li>The six deliverables, one by one</li>
+    <li>Running and demoing the project</li>
+    <li>Viva questions with answers</li>
+    <li>Glossary</li>
+  </ol>
+</section>
+
+<!-- ======================================================= ONE PAGE -->
+<section class="part">
+  <div class="part-head"><div class="num">PART 1</div><h1>The project in one page</h1></div>
+  <p class="lead">LearnLoop gives students questions that are not too hard and not too easy. It moves each student up
+    or down a ladder of 8 difficulty levels based on how they answer, and it explains every move to teachers and
+    parents.</p>
+  <div class="ladder"><div class="e">1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div class="h">8</div></div>
+  <table>
+    <tr><th style="width:22%">Rule</th><th>What it means</th></tr>
+    <tr><td><b>R1</b> Up</td><td>3 correct answers in a row → one level harder</td></tr>
+    <tr><td><b>R2</b> Down</td><td>2 wrong answers in a row → one level easier</td></tr>
+    <tr><td><b>R3</b> Reset</td><td>After any level change, the counting starts again from zero</td></tr>
+    <tr><td><b>R4</b> Limits</td><td>Never below level 1, never above level 8</td></tr>
+    <tr><td><b>R5</b> Skips</td><td>A skipped question counts as neither right nor wrong</td></tr>
+  </table>
+  <h2>The numbers to know by heart</h2>
+  <div class="bignums">
+    <div><b>1.96</b><span>defects per KLOC before release (47 ÷ 24)</span></div>
+    <div><b>94%</b><span>DRE: 47 ÷ (47 + 3)</span></div>
+    <div><b>0.125</b><span>defects per KLOC after release (3 ÷ 24)</span></div>
+    <div><b>50 / 50</b><span>automated tests passing, TC-01 to TC-50</span></div>
+    <div><b>100%</b><span>branch coverage of the core module</span></div>
+    <div><b>10</b><span>BDD scenarios, all passing</span></div>
+    <div><b>32</b><span>states: 8 levels × 4 streak states</span></div>
+    <div><b>99 SP</b><span>backlog in 18 user stories</span></div>
+    <div><b>Sprint 6</b><span>forecast finish (45 SP left ÷ 18 = 3 more sprints)</span></div>
+  </div>
+  <h2>What you are handing in</h2>
+  <table>
+    <tr><th style="width:30%">Deliverable</th><th>Where to find it</th></tr>
+    <tr><td>1 · TDD Evidence Pack</td><td>Report section 2; code in <code>prototype/</code></td></tr>
+    <tr><td>2 · SRS</td><td>Report section 3</td></tr>
+    <tr><td>3 · Design Pack</td><td>Report section 4; images in <code>diagrams/</code></td></tr>
+    <tr><td>4 · Quality Metrics Report</td><td>Report section 5</td></tr>
+    <tr><td>5 · Agile Artefacts</td><td>Report section 6</td></tr>
+    <tr><td>6 · BDD Scenarios &amp; Pipeline</td><td>Report section 7; <code>prototype/features/</code>, <code>.github/workflows/ci.yml</code></td></tr>
+  </table>
+</section>
+
+<!-- ======================================================= PROBLEM -->
+<section class="part">
+  <div class="part-head"><div class="num">PART 2</div><h1>The problem you are solving</h1></div>
+  <p class="lead">An education trust runs 200 schools. It wants tests that adapt to each student, but two groups are
+    worried.</p>
+  <div class="grid2">
+    <div class="box simple"><div class="tag">Teachers</div><p>"I won't trust a system that moves my students around
+      unless I can see exactly why it did it."</p></div>
+    <div class="box simple"><div class="tag">Parents</div><p>"Why is my child suddenly getting easier questions? Is
+      something wrong?"</p></div>
+  </div>
+  <h2>Why the team works test-first</h2>
+  <p>The progression logic is the kind of code where a mistake does not crash anything. If the system moved a
+    student up after 2 correct answers instead of 3, it would still show a level between 1 and 8. Nothing looks broken.
+    The class just gets slightly wrong questions for a whole term, and nobody notices.</p>
+  <div class="box daily"><div class="tag">Everyday example</div><p>A kitchen scale that reads 50 g too heavy never
+    shows an error. Every cake just comes out slightly wrong. The only way to catch it is to weigh something you
+    already know, such as a 1 kg bag of sugar. Tests are those known weights.</p></div>
+  <div class="box yours"><div class="tag">In your project</div><p>Section 1.1 of the report lists six likely silent
+    errors (rise after 2, no reset, skip counted as wrong, no limits, explanation that disagrees with the decision,
+    a later change by someone else) and the test that catches each one.</p></div>
+  <div class="box viva"><div class="tag">Viva check</div><p><b>Why TDD here and not test-after?</b> Because the errors
+    are silent and plausible. Writing the test first forces each rule to be written down exactly before the code
+    exists, and the failing test proves the test can actually catch a mistake.</p></div>
+</section>
+
+<!-- ======================================================= HOW IT WORKS -->
+<section class="part">
+  <div class="part-head"><div class="num">PART 3</div><h1>How LearnLoop works</h1></div>
+  <h2>The four people who use it</h2>
+  <table>
+    <tr><th style="width:20%">Who</th><th>What they do</th></tr>
+    <tr><td>Student</td><td>Answers or skips questions at their current level</td></tr>
+    <tr><td>Teacher</td><td>Sets a starting level, reads every answer and every decision, checks changes by hand</td></tr>
+    <tr><td>Parent</td><td>Reads a plain-language reason for each change</td></tr>
+    <tr><td>School admin</td><td>Manages the question bank and user accounts</td></tr>
+  </table>
+  <h2>The life of one answer</h2>
+  <ol>
+    <li><b>Scorer</b> marks the answer: correct, incorrect or skipped. It never looks at the level.</li>
+    <li><b>DifficultyProgression</b> updates the streak and decides whether to move up, move down, or stay.</li>
+    <li>If a rule fired, a <b>Decision Record</b> is saved with the answers that caused it.</li>
+    <li><b>Explainer</b> writes one sentence for the teacher and one for the parent, from that same decision.</li>
+    <li><b>ItemSelector</b> picks the next unseen question at the (possibly new) level. It never sees the answer.</li>
+  </ol>
+  <figure><img src="../diagrams/uml_sequence_answer.png" style="width:92%"><figcaption>The same steps as a sequence diagram</figcaption></figure>
+  <div class="box simple"><div class="tag">In simple words</div><p>"Keep scoring separate from item selection" means the
+    part that marks your answer and the part that picks your next question don't talk to each other directly. One
+    passes a result (correct/incorrect/skipped) and the other receives a level. Changing one can't break the other.</p></div>
+</section>
+
+<section>
+  <h2>A worked example</h2>
+  <p>Asha starts at level 4.</p>
+  <table>
+    <tr><th>#</th><th>Answer</th><th>Correct in a row</th><th>Wrong in a row</th><th>Level after</th><th>Why</th></tr>
+    <tr><td>1</td><td>Correct</td><td class="n">1</td><td class="n">0</td><td class="n">4</td><td></td></tr>
+    <tr><td>2</td><td>Correct</td><td class="n">2</td><td class="n">0</td><td class="n">4</td><td></td></tr>
+    <tr><td>3</td><td>Skipped</td><td class="n">2</td><td class="n">0</td><td class="n">4</td><td>R5: skip doesn't count</td></tr>
+    <tr><td>4</td><td>Correct</td><td class="n">0</td><td class="n">0</td><td class="n">5</td><td>R1 up, R3 reset</td></tr>
+    <tr><td>5</td><td>Wrong</td><td class="n">0</td><td class="n">1</td><td class="n">5</td><td></td></tr>
+    <tr><td>6</td><td>Wrong</td><td class="n">0</td><td class="n">0</td><td class="n">4</td><td>R2 down, R3 reset</td></tr>
+  </table>
+  <p>The parent then reads: <i>"Asha answered 2 questions incorrectly in a row, so difficulty went down from level 5
+    to level 4 to rebuild confidence."</i> The teacher reads: <i>"Level 5 → 4 (R2 fall). Triggered by attempts #5, #6."</i></p>
+  <h2>What happens at the edges</h2>
+  <p>At level 8, three more correct answers cannot move Asha higher. The level stays 8 and the counting resets, so
+    the rule doesn't fire again on every following answer. This is <b>assumption A1</b>; the case study doesn't say
+    what should happen, so the report states the choice and the reason. Level 1 works the same way for two wrong
+    answers.</p>
+  <div class="box viva"><div class="tag">Viva check</div><p><b>How many correct answers to climb from level 1 to 8?</b>
+    21 (7 steps × 3). <b>How many wrong answers to fall from 8 to 1?</b> 14 (7 × 2). Tests TC-30 and TC-31 check both.</p></div>
+</section>
+
+<!-- ======================================================= BUILT -->
+<section class="part">
+  <div class="part-head"><div class="num">PART 4</div><h1>How it is built</h1></div>
+  <p>Everything is plain Python. The rules live in one file, so the tests, the report and the app all use exactly the
+    same logic.</p>
+  <table>
+    <tr><th style="width:38%">File or folder</th><th>What it is</th></tr>
+    <tr><td><code>LearnLoop Project Report.pdf</code></td><td>The six deliverables. This is what the professor reads.</td></tr>
+    <tr><td><code>prototype/learnloop_core.py</code></td><td>The rules (R1–R5), scorer, item selector, decision records, explanations, and the metric and velocity calculations</td></tr>
+    <tr><td><code>prototype/test_learnloop.py</code></td><td>The 50 tests, TC-01 to TC-50</td></tr>
+    <tr><td><code>prototype/test_results.txt</code></td><td>Output of the last test run</td></tr>
+    <tr><td><code>prototype/features/</code></td><td>The BDD scenarios in plain English, and the step code that runs them</td></tr>
+    <tr><td><code>.github/workflows/ci.yml</code></td><td>The pipeline: tests must pass before anything is released</td></tr>
+    <tr><td><code>diagrams/</code></td><td>12 diagrams as PNG images</td></tr>
+    <tr><td><code>app/</code></td><td>The Streamlit web app for the demo</td></tr>
+    <tr><td><code>build/</code></td><td>Scripts that redraw the diagrams and rebuild the report; this guide's source</td></tr>
+  </table>
+  <div class="box yours"><div class="tag">Why this matters</div><p>The report's test tables are not typed by hand.
+    <code>build/report.py</code> runs the tests and writes the results in. It also rebuilds the older versions of the
+    code (the empty class, the first simple version, the version without limits) and runs the tests against them, so
+    the "red" failures shown in the report are real.</p></div>
+  <h2>The web app pages</h2>
+  <table>
+    <tr><th style="width:25%">Page</th><th>What to show</th></tr>
+    <tr><td>Overview</td><td>240 sample students spread across levels 1–8; how many moves up and down</td></tr>
+    <tr><td>Student session</td><td>Answer questions live; watch the level, the streak and both explanations change</td></tr>
+    <tr><td>Teacher view</td><td>One student's full answer list, decision records, and the "Hand check: Matches" result</td></tr>
+    <tr><td>Parent view</td><td>Plain-language explanations only</td></tr>
+    <tr><td>Tests &amp; quality</td><td>Press "Run all tests"; DRE and defect density</td></tr>
+    <tr><td>Sprint plan</td><td>Backlog, burndown and velocity forecast</td></tr>
+  </table>
+</section>
+
+<!-- ======================================================= DELIVERABLES -->
+<section class="part">
+  <div class="part-head"><div class="num">PART 5</div><h1>The six deliverables, one by one</h1></div>
+
+  <h2>1 · TDD Evidence Pack</h2>
+  <div class="box simple"><div class="tag">In simple words</div><p>TDD means: write a test that fails, write just enough
+    code to make it pass, then tidy the code while keeping the tests green. Red → Green → Refactor, repeated.</p></div>
+  <div class="box daily"><div class="tag">Everyday example</div><p>Before you cook, you write down "the cake must rise
+    and not be burnt". Then you bake until it meets that. Then you clean up the recipe. The checklist came first.</p></div>
+  <p>You did three cycles:</p>
+  <table>
+    <tr><th>Cycle</th><th>Red (fails first)</th><th>Green</th><th>Refactor</th></tr>
+    <tr><td>1 Streak counter</td><td>TC-01..03 fail on an empty class (0/3)</td><td>Simple counter, 3/3</td><td>Skip test TC-04 failed → explicit branch + enum, 5/5</td></tr>
+    <tr><td>2 Level changes</td><td>TC-06..19: level never moves (6/14)</td><td>Rise at 3, fall at 2, reset</td><td>Named constants</td></tr>
+    <tr><td>3 Limits</td><td>TC-20..32: level reaches 9 and 0 (6/13)</td><td>Clamp 1..8, reject bad start</td><td>Return a Transition object</td></tr>
+  </table>
+  <p><b>State-transition testing</b> means listing every state the system can be in and every event that moves it,
+    then writing a test for each move. <b>Boundary value analysis</b> means testing at and just past the edges (levels
+    1 and 8, start levels 0 and 9), because that is where off-by-one mistakes hide.</p>
+
+  <h2>2 · SRS (Software Requirements Specification)</h2>
+  <div class="box simple"><div class="tag">In simple words</div><p>A written agreement on exactly what the system must
+    do, precise enough to test. "The system should be transparent" is not testable. "Every level change has a stored
+    record with the answers that caused it, in 100% of cases" is.</p></div>
+  <p>Your SRS has functional requirements FR-1 to FR-8 (the rules), transparency requirements TR-1 to TR-8, example
+    explanations for teachers and parents, non-functional requirements, and a traceability table linking each
+    requirement to its design element, tests and user story.</p>
+
+  <h2>3 · Design Pack</h2>
+  <ul>
+    <li><b>State diagrams:</b> SD-1 shows levels 1 to 8 with up and down arrows and the loops at both ends. SD-2 zooms
+      into one level and shows the streak states Neutral, C1, C2 and I1. That gives 8 × 4 = 32 states.</li>
+    <li><b>Class diagram:</b> Student, Attempt, Item and Level, as the brief asks, plus Scorer, DifficultyProgression,
+      StreakCounter, ItemSelector, Transition, Explainer and DecisionRecord.</li>
+    <li><b>Separation:</b> the table in section 4.4 says what each module receives and what it must not know.</li>
+  </ul>
+  <figure><img src="../diagrams/uml_state_difficulty.png" style="width:95%"><figcaption>SD-1: the level ladder</figcaption></figure>
+
+  <h2>4 · Quality Metrics Report</h2>
+  <table>
+    <tr><th>Metric</th><th>Formula</th><th>Your answer</th></tr>
+    <tr><td>Defect density (before release)</td><td>defects ÷ KLOC</td><td class="n">47 ÷ 24 = 1.96</td></tr>
+    <tr><td>Defect density (escaped)</td><td>post-release defects ÷ KLOC</td><td class="n">3 ÷ 24 = 0.125</td></tr>
+    <tr><td>DRE</td><td>found before ÷ (found before + found after)</td><td class="n">47 ÷ 50 = 94%</td></tr>
+  </table>
+  <div class="box daily"><div class="tag">Everyday example</div><p>DRE is like a goalkeeper's save rate. 50 shots came
+    in, 47 were saved before reaching the users, 3 got through. 94% saved.</p></div>
+  <p><b>Test pyramid:</b> lots of fast unit tests at the bottom (70%), fewer integration tests (20%), some BDD
+    acceptance tests (8%, more than usual because trust is the big risk), and very few slow browser tests (2%) at the
+    top.</p>
+
+  <h2>5 · Agile Artefacts</h2>
+  <ul>
+    <li><b>User story:</b> "As a [who], I want [what], so that [why]." 18 stories, 99 story points.</li>
+    <li><b>INVEST:</b> Independent, Negotiable, Valuable, Estimable, Small, Testable.</li>
+    <li><b>Definition of Done:</b> the checklist a story must meet, including tests written first and 100% branch
+      coverage on the progression code.</li>
+    <li><b>Burndown:</b> a chart of work left over the sprint. Yours is flat for the first day because tests were being
+      written (red phase) before any story could be finished.</li>
+    <li><b>Velocity forecast:</b> average of 18, 17 and 19 = 18 SP per sprint. 99 − 54 = 45 SP left. 45 ÷ 18 = 2.5,
+      rounded up to 3 more sprints, so done after Sprint 6.</li>
+  </ul>
+  <div class="box viva"><div class="tag">Viva check</div><p><b>Where did 18, 17, 19 come from?</b> They are stated
+    assumptions (A5). The case study gives no team data, so the report says so plainly rather than pretending.</p></div>
+
+  <h2>6 · BDD Scenarios &amp; Pipeline</h2>
+  <div class="box simple"><div class="tag">In simple words</div><p>BDD writes tests as short stories a non-programmer
+    can read: <b>Given</b> the situation, <b>When</b> something happens, <b>Then</b> what should be true. The tool
+    <code>behave</code> runs those sentences as real tests.</p></div>
+  <p>Example from your file: <i>Given Asha is working at level 8 · When Asha answers 3 questions correctly in a row ·
+    Then Asha's level should be 8 · And Asha's parent should read "already at the highest level (8)".</i></p>
+  <p><b>Pipeline:</b> every change goes through Gate 1 (the 50 tests and 100% coverage) and Gate 2 (the BDD
+    scenarios). If either fails, nothing after it runs, so nothing is released.</p>
+  <figure><img src="../diagrams/ci_pipeline.png" style="width:95%"><figcaption>The pipeline with two blocking gates</figcaption></figure>
+</section>
+
+<!-- ======================================================= RUN / DEMO -->
+<section class="part">
+  <div class="part-head"><div class="num">PART 6</div><h1>Running and demoing the project</h1></div>
+  <h2>Run the tests</h2>
+  <p><code>cd prototype</code> then <code>python3 -m unittest test_learnloop -v</code>. You should see
+    <b>Ran 50 tests … OK</b>. For the BDD scenarios: <code>behave features</code> (after
+    <code>pip install behave</code>).</p>
+  <h2>Run the web app</h2>
+  <p><code>pip install -r requirements.txt</code>, then <code>streamlit run app/streamlit_app.py</code>. It opens at
+    <code>http://localhost:8501</code>.</p>
+  <h2>A five-minute demo script</h2>
+  <ol>
+    <li><b>Overview (30 s):</b> "240 sample students all started at level 4. The spread shows the system adapting."</li>
+    <li><b>Student session (90 s):</b> answer one question correctly by typing it, then press ✓ Correct twice. The
+      level goes 4 → 5. Point to the parent and teacher explanations. Press ✗ Incorrect twice: back to 4.</li>
+    <li><b>Teacher view (60 s):</b> pick a student. Show the answer list, a decision record, and "Hand check:
+      Matches". "A teacher can verify every change with pen and paper."</li>
+    <li><b>Parent view (30 s):</b> "No technical words. TR-4 is tested for that."</li>
+    <li><b>Tests &amp; quality (60 s):</b> press <i>Run all tests</i>: 50/50 and 10/10. "DRE is 94%."</li>
+    <li><b>Report (30 s):</b> open section 2 and show the red stage with level 9 and 0 failures.</li>
+  </ol>
+</section>
+
+<!-- ======================================================= VIVA -->
+<section class="part">
+  <div class="part-head"><div class="num">PART 7</div><h1>Viva questions with answers</h1></div>
+  <div class="qa"><p>What is the difference between TDD and BDD?</p><p>TDD is a developer practice: small tests written
+    before code, about how a unit behaves. BDD describes behaviour in business language (Given–When–Then) so
+    non-programmers can read and agree to it. You used TDD for the rules and BDD for the explanation feature.</p></div>
+  <div class="qa"><p>Why must you see a test fail first?</p><p>A test that has never failed might not test anything (for
+    example, it could check the wrong variable). Seeing it fail proves it can catch the mistake it was written for.</p></div>
+  <div class="qa"><p>What does "a level change resets the streak" protect against?</p><p>Without it, 5 correct answers
+    would count as a streak of 5 and could trigger again. TC-13 shows that after a rise you need 3 new correct
+    answers.</p></div>
+  <div class="qa"><p>What happens at level 8 after 3 correct answers?</p><p>The level stays 8 and the streak resets
+    (assumption A1). The parent is told the child is already at the highest level. TC-21, TC-32, TC-44.</p></div>
+  <div class="qa"><p>Is a skip the same as a wrong answer?</p><p>No. R5 says it counts as neither. It does not add to a
+    streak and does not break one. TC-17 shows C, C, skip, C still moves the student up.</p></div>
+  <div class="qa"><p>How is the transparency requirement testable?</p><p>TR-3: replaying the stored answers through the
+    rules must give exactly the levels the system showed. TC-41 checks this on 150 random answers; the teacher view
+    shows "Matches".</p></div>
+  <div class="qa"><p>Why keep scoring separate from item selection?</p><p>Each can be tested and changed alone; a new
+    way of picking questions can't change anyone's score or level; and the explanation reads the same decision
+    object that changed the level.</p></div>
+  <div class="qa"><p>Calculate DRE.</p><p>47 ÷ (47 + 3) = 47 ÷ 50 = 0.94 = 94%.</p></div>
+  <div class="qa"><p>Is a pre-release density of 1.96/KLOC bad?</p><p>Not on its own. With TDD, defects are found earlier,
+    so more are counted before release. What matters is that only 3 escaped (0.125/KLOC).</p></div>
+  <div class="qa"><p>Did TDD cause the 94% DRE?</p><p>It plausibly helped, but without a non-TDD build from the same team
+    you can't prove cause. The report says "plausibly".</p></div>
+  <div class="qa"><p>Why 70/20/8/2 for the pyramid?</p><p>The riskiest code is pure logic, so cheap unit tests cover it
+    best. BDD gets 8%, more than usual, because trust is the main business risk. Browser tests are slow and fragile,
+    so only 2%.</p></div>
+  <div class="qa"><p>What makes a story "Small" in INVEST?</p><p>It fits in one sprint. The largest story (13 SP) is split
+    into tasks.</p></div>
+  <div class="qa"><p>How does a failing test block a release?</p><p>Each pipeline job needs the previous one to pass. If
+    Gate 1 fails, the BDD, staging and production jobs never start. Branch protection stops merging around it.</p></div>
+  <div class="qa"><p>What is branch coverage?</p><p>The share of decision paths (each side of every if) that the tests
+    run. Yours is 100% for the core module.</p></div>
+</section>
+
+<!-- ======================================================= GLOSSARY -->
+<section class="part">
+  <div class="part-head"><div class="num">PART 8</div><h1>Glossary</h1></div>
+  <dl>
+    <dt>Acceptance test</dt><dd>A test that checks the system does what the user agreed it should.</dd>
+    <dt>BDD</dt><dd>Behaviour-Driven Development: tests written as Given–When–Then sentences.</dd>
+    <dt>Boundary value analysis</dt><dd>Testing at and just past the edges of allowed values.</dd>
+    <dt>Branch coverage</dt><dd>The percentage of code decision paths run by the tests.</dd>
+    <dt>Burndown chart</dt><dd>A chart of work remaining against time in a sprint.</dd>
+    <dt>CI/CD</dt><dd>Continuous Integration / Delivery: every change is tested automatically, and released only if it passes.</dd>
+    <dt>Decision Record</dt><dd>LearnLoop's stored note of a level change and the answers that caused it.</dd>
+    <dt>Defect density</dt><dd>Defects per thousand lines of code (KLOC).</dd>
+    <dt>Definition of Done</dt><dd>The checklist every story must meet before it counts as finished.</dd>
+    <dt>DRE</dt><dd>Defect Removal Efficiency: share of all defects found before release.</dd>
+    <dt>Gherkin</dt><dd>The Given–When–Then language used in <code>.feature</code> files.</dd>
+    <dt>INVEST</dt><dd>Independent, Negotiable, Valuable, Estimable, Small, Testable: qualities of a good user story.</dd>
+    <dt>KLOC</dt><dd>Thousand lines of code.</dd>
+    <dt>Red-green-refactor</dt><dd>The TDD loop: failing test, passing code, clean-up.</dd>
+    <dt>Regression</dt><dd>Something that used to work breaking after a change.</dd>
+    <dt>SRS</dt><dd>Software Requirements Specification.</dd>
+    <dt>State-transition testing</dt><dd>Testing every move between states of a state machine.</dd>
+    <dt>Story point (SP)</dt><dd>A relative size estimate for a user story.</dd>
+    <dt>Streak</dt><dd>Consecutive correct (or incorrect) answers, ignoring skips.</dd>
+    <dt>Test pyramid</dt><dd>Many fast low-level tests, fewer slow high-level ones.</dd>
+    <dt>Velocity</dt><dd>Story points a team completes per sprint.</dd>
+  </dl>
+</section>
+</body>
+</html>

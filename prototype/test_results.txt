@@ -1,0 +1,59 @@
+Run date: 17 Dec 2026
+Python 3.9.6
+Command: python -m unittest test_learnloop -v
+
+test_TC20_rise_from_7_to_8 (test_learnloop.TestBoundaries) ... ok
+test_TC21_three_correct_at_8_stays_8_and_resets (test_learnloop.TestBoundaries) ... ok
+test_TC22_thirty_correct_at_8_never_exceeds (test_learnloop.TestBoundaries) ... ok
+test_TC23_fall_from_8_to_7 (test_learnloop.TestBoundaries) ... ok
+test_TC24_fall_from_2_to_1 (test_learnloop.TestBoundaries) ... ok
+test_TC25_two_incorrect_at_1_stays_1_and_resets (test_learnloop.TestBoundaries) ... ok
+test_TC26_thirty_incorrect_at_1_never_below (test_learnloop.TestBoundaries) ... ok
+test_TC27_rise_from_1_to_2 (test_learnloop.TestBoundaries) ... ok
+test_TC28_start_level_0_rejected (test_learnloop.TestBoundaries) ... ok
+test_TC29_start_level_9_rejected (test_learnloop.TestBoundaries) ... ok
+test_TC30_full_climb_1_to_8_takes_21_correct (test_learnloop.TestBoundaries) ... ok
+test_TC31_full_descent_8_to_1_takes_14_incorrect (test_learnloop.TestBoundaries) ... ok
+test_TC32_bound_rules_are_reported (test_learnloop.TestBoundaries) ... ok
+test_TC47_defect_density_and_dre (test_learnloop.TestProjectMetrics) ... ok
+test_TC48_pyramid_adds_up (test_learnloop.TestProjectMetrics) ... ok
+test_TC49_backlog_and_sprint_plan (test_learnloop.TestProjectMetrics) ... ok
+test_TC50_velocity_forecast (test_learnloop.TestProjectMetrics) ... ok
+test_TC33_scoring_correct_ignores_case_and_spaces (test_learnloop.TestScoringAndSelection) ... ok
+test_TC34_scoring_incorrect (test_learnloop.TestScoringAndSelection) ... ok
+test_TC35_scoring_blank_is_skip (test_learnloop.TestScoringAndSelection) ... ok
+test_TC36_selected_item_matches_level (test_learnloop.TestScoringAndSelection) ... ok
+test_TC37_seen_items_not_repeated (test_learnloop.TestScoringAndSelection) ... ok
+test_TC38_empty_pool_raises (test_learnloop.TestScoringAndSelection) ... ok
+test_TC06_one_correct (test_learnloop.TestStateTransitions) ... ok
+test_TC07_two_correct_no_change (test_learnloop.TestStateTransitions) ... ok
+test_TC08_three_correct_rises (test_learnloop.TestStateTransitions) ... ok
+test_TC09_one_incorrect (test_learnloop.TestStateTransitions) ... ok
+test_TC10_two_incorrect_falls (test_learnloop.TestStateTransitions) ... ok
+test_TC11_incorrect_breaks_correct_streak (test_learnloop.TestStateTransitions) ... ok
+test_TC12_correct_breaks_incorrect_streak (test_learnloop.TestStateTransitions) ... ok
+test_TC13_rise_resets_streak (test_learnloop.TestStateTransitions) ... ok
+test_TC14_fall_resets_streak (test_learnloop.TestStateTransitions) ... ok
+test_TC15_six_correct_rises_twice (test_learnloop.TestStateTransitions) ... ok
+test_TC16_four_incorrect_falls_twice (test_learnloop.TestStateTransitions) ... ok
+test_TC17_skip_does_not_break_correct_streak (test_learnloop.TestStateTransitions) ... ok
+test_TC18_skip_does_not_break_incorrect_streak (test_learnloop.TestStateTransitions) ... ok
+test_TC19_only_skips_change_nothing (test_learnloop.TestStateTransitions) ... ok
+test_TC01_new_counter_starts_at_zero (test_learnloop.TestStreakCounter) ... ok
+test_TC02_correct_answers_accumulate (test_learnloop.TestStreakCounter) ... ok
+test_TC03_incorrect_answer_breaks_correct_streak (test_learnloop.TestStreakCounter) ... ok
+test_TC04_skip_changes_neither_streak (test_learnloop.TestStreakCounter) ... ok
+test_TC05_reset_clears_both (test_learnloop.TestStreakCounter) ... ok
+test_TC39_every_level_change_has_a_decision_record (test_learnloop.TestTransparency) ... ok
+test_TC40_decision_record_names_trigger_attempts (test_learnloop.TestTransparency) ... ok
+test_TC41_replay_matches_live_levels (test_learnloop.TestTransparency) ... ok
+test_TC42_parent_rise_explanation (test_learnloop.TestTransparency) ... ok
+test_TC43_parent_fall_explanation (test_learnloop.TestTransparency) ... ok
+test_TC44_parent_bound_explanations (test_learnloop.TestTransparency) ... ok
+test_TC45_parent_explanations_contain_no_jargon (test_learnloop.TestTransparency) ... ok
+test_TC46_teacher_explanation_cites_rule_and_attempts (test_learnloop.TestTransparency) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.002s
+
+OK
