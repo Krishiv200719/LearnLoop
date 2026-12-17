@@ -224,11 +224,9 @@ add(f"""<section class="cover">
 <div class="desc">Complete Project Report: TDD Evidence Pack, SRS, Design Pack, Quality Metrics Report,
 Agile Artefacts, BDD Scenarios &amp; Pipeline Design</div>
 <table class="meta">
-<tr><td>Student name</td><td>Krishiv</td></tr>
-<tr><td>Roll number</td><td>____________________</td></tr>
+<tr><td>Student name</td><td>Krishiv Solanki</td></tr>
+<tr><td>Roll number</td><td>150096725072</td></tr>
 <tr><td>Course</td><td>B.Tech CSE 2025–29</td></tr>
-<tr><td>Semester</td><td>III</td></tr>
-<tr><td>Submission date</td><td>____________________</td></tr>
 </table>
 </section>""")
 
