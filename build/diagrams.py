@@ -466,6 +466,41 @@ def velocity():
     save(fig, "agile_velocity.png")
 
 
+def gantt():
+    colours = {"Plan": ("#E4E1F7", "#3C3489"), "Build": (GREEN_FILL, GREEN), "Test": (RED_FILL, RED)}
+    rows = core.GANTT
+    n = len(rows)
+    fig, ax = plt.subplots(figsize=(10, 5.2))
+    for s in range(1, 7):
+        if s % 2 == 0:
+            ax.axvspan(2 * s - 2, 2 * s, color="#F5F7FA", zorder=0)
+    for i, (task, phase, a, b) in enumerate(rows):
+        fc, ec = colours[phase]
+        ax.barh(i, b - a + 1, left=a - 1, height=0.6, color=fc, edgecolor=ec, lw=1.1, zorder=2)
+        ax.text(a - 1 + 0.12, i, f"wk {a}-{b}", va="center", fontsize=7.5, color=ec, zorder=3)
+    ax.plot(core.RELEASE_WEEK - 0.5, n, marker="D", ms=10, color=RED, zorder=3)
+    ax.set_yticks(range(n + 1))
+    ax.set_yticklabels([r[0] for r in rows] + ["Production release (milestone)"])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 12)
+    ax.set_xticks([x + 0.5 for x in range(12)])
+    ax.set_xticklabels([f"W{x + 1}" for x in range(12)])
+    for s in range(1, 7):
+        ax.text(2 * s - 1, -1.1, f"Sprint {s}", ha="center", fontsize=8.5, fontweight="bold", color=ACCENT)
+    ax.set_ylim(n + 0.7, -1.5)
+    ax.grid(axis="x", color="#E3E8EE", lw=0.8, zorder=1)
+    ax.tick_params(axis="y", length=0)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(fc=colours[k][0], ec=colours[k][1], label=l) for k, l in
+                       (("Plan", "Planning and design"), ("Build", "Development"), ("Test", "Testing and release"))],
+              frameon=False, fontsize=8, loc="lower left", ncol=3, bbox_to_anchor=(0, -0.16))
+    ax.set_title("Gantt chart: proposed 12-week plan (6 two-week sprints)", fontsize=10, fontweight="bold", pad=14)
+    fig.tight_layout()
+    save(fig, "agile_gantt.png")
+
+
 # ===================================================================== PIPELINE
 def pipeline():
     fig, ax = canvas(13, 4.2)
@@ -499,4 +534,5 @@ if __name__ == "__main__":
     quality()
     burndown()
     velocity()
+    gantt()
     pipeline()

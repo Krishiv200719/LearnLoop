@@ -54,3 +54,25 @@ with right:
     rule = alt.Chart(pd.DataFrame({"y": [f["average"]]})).mark_rule(strokeDash=[4, 3], color=data.AMBER).encode(y="y")
     st.altair_chart((bars + rule).properties(height=280))
     st.caption("S1 actual; S2–S3 projected. The dashed line is the average velocity.")
+
+st.subheader("Gantt chart")
+gt = pd.DataFrame([{"Task": t, "Phase": {"Plan": "Planning and design", "Build": "Development",
+                                         "Test": "Testing and release"}[p],
+                    "Start": a - 1, "End": b, "Weeks": f"wk {a}–{b}", "Sprints": f"S{(a + 1) // 2}–S{(b + 1) // 2}"}
+                   for t, p, a, b in core.GANTT])
+order = list(gt["Task"]) + ["Production release"]
+phase_scale = alt.Scale(domain=["Planning and design", "Development", "Testing and release"],
+                        range=["#7F77DD", data.BLUE, data.AMBER])
+y = alt.Y("Task:N", sort=order, title=None, axis=alt.Axis(labelLimit=260))
+sprints = alt.Chart(pd.DataFrame({"s": [2, 6, 10], "e": [4, 8, 12]})).mark_rect(color="#F2F5F9").encode(x="s:Q", x2="e:Q")
+bars = alt.Chart(gt).mark_bar(cornerRadius=3, height=16).encode(
+    x=alt.X("Start:Q", title="Week", scale=alt.Scale(domain=[0, 12]),
+            axis=alt.Axis(values=list(range(13)), labelExpr="datum.value == 0 ? '' : 'W' + datum.value")),
+    x2="End:Q", y=y, color=alt.Color("Phase:N", scale=phase_scale, legend=alt.Legend(orient="top", title=None, labelLimit=200, columnPadding=24)),
+    tooltip=["Task", "Phase", "Weeks", "Sprints"])
+ms = alt.Chart(pd.DataFrame({"Task": ["Production release"], "x": [core.RELEASE_WEEK - 0.5],
+                             "Week": [f"end of week {core.RELEASE_WEEK}"]})).mark_point(
+    shape="diamond", size=180, filled=True, color="#B03A2E").encode(x="x:Q", y=y, tooltip=["Task", "Week"])
+st.altair_chart((sprints + bars + ms).properties(height=420))
+st.caption("Proposed plan (assumption: the case study gives no dates). Shaded bands are sprints 2, 4 and 6. "
+           "Critical path: SRS → streak counter → level progression → explanations → dashboards → pilot → release.")

@@ -281,6 +281,24 @@ TEAM = {"developers": 5, "qa": 1, "product_owner": 1, "sprint_weeks": 2, "workin
 VELOCITIES = [18, 17, 19]          # S1 actual; S2, S3 projected (assumption)
 BURNDOWN_ACTUAL = [18, 18, 15, 15, 13, 10, 10, 5, 3, 3, 0]   # Sprint 1, days 0..10
 
+# Proposed 12-week schedule (assumption: the case study gives no dates).
+# (task, phase, first week, last week); phases: Plan, Build, Test.
+GANTT = [
+    ("Requirements and SRS", "Plan", 1, 2),
+    ("UML design pack", "Plan", 1, 4),
+    ("Product backlog and estimation", "Plan", 1, 1),
+    ("CI pipeline setup", "Build", 2, 3),
+    ("Streak counter (TDD)", "Build", 3, 4),
+    ("Level progression 1-8 (TDD)", "Build", 3, 6),
+    ("Scoring and item selection", "Build", 5, 6),
+    ("Teacher and parent explanations", "Build", 5, 8),
+    ("Teacher and parent dashboards", "Build", 7, 10),
+    ("BDD acceptance scenarios", "Test", 7, 9),
+    ("Quality metrics and regression", "Test", 9, 11),
+    ("Pilot in schools (beta / UAT)", "Test", 11, 12),
+]
+RELEASE_WEEK = 12
+
 
 def backlog_total() -> int:
     return sum(s[4] for s in BACKLOG)

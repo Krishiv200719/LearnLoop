@@ -43,7 +43,8 @@ for col, (label, name) in zip(cols, downloads):
 st.subheader("Diagrams")
 diag = {"State: levels": "uml_state_difficulty.png", "State: streak": "uml_state_streak.png",
         "Class": "uml_class.png", "Use case": "uml_usecase.png", "Sequence": "uml_sequence_answer.png",
-        "Activity": "uml_activity_answer.png", "Pipeline": "ci_pipeline.png"}
+        "Activity": "uml_activity_answer.png", "Pipeline": "ci_pipeline.png",
+        "Gantt": "agile_gantt.png"}
 pick = st.segmented_control("Diagram", list(diag), default="State: levels")
 st.image(os.path.join(data.DIAGRAMS, diag[pick or "State: levels"]))
 
